@@ -49,7 +49,9 @@ export default function Home() {
     api('/api/restaurants?' + p).then(x => { if (live) { setPlaces(x); setState(x.length ? '' : 'No matches. Clear a filter or change city.'); } }).catch(e => live && setState(e.message));
     return () => { live = false; };
   }, [token, f, profile.city]);
-  useEffect(() => end.current?.scrollIntoView({ block: 'nearest' }), [log]);
+  useEffect(() => {
+  end.current?.scrollIntoView({ block: 'nearest' });
+}, [log]);
 
   async function send(message: string) {
     if (!message.trim() || busy || !token) return;
