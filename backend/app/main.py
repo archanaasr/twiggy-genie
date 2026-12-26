@@ -15,7 +15,12 @@ async def lifespan(_):
         yield
 
 app = FastAPI(title="Twiggy Genie", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"], allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
 
 @app.exception_handler(core.Err)
 def on_err(_, e): return JSONResponse({"detail": str(e)}, e.code)
